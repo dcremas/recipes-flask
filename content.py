@@ -81,6 +81,7 @@ SITES = [
     {"key": "solitaire", "label": "Solitaire", "href": "https://solitaire.dustincremascoli.com/", "new_tab": True},
     {"key": "sudoku", "label": "Sudoku", "href": "https://sudoku.dustincremascoli.com/", "new_tab": True},
     {"key": "poker", "label": "Video Poker", "href": "https://poker.dustincremascoli.com/", "new_tab": True},
+    {"key": "backgammon", "label": "Backgammon", "href": "https://backgammon.dustincremascoli.com/", "new_tab": True},
 ]
 
 # Which entry in SITES is this codebase.

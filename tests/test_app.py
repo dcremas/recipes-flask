@@ -223,15 +223,15 @@ class TestPublicPages:
         since 2026-10-25 is the games, which open a new tab from every site."""
         import re
 
-        games = sorted(f"https://{g}.dustincremascoli.com/" for g in ("mahjong", "dtiles", "poker", "solitaire", "sudoku"))
+        games = sorted(f"https://{g}.dustincremascoli.com/" for g in ("backgammon", "mahjong", "dtiles", "poker", "solitaire", "sudoku"))
         sites_row = 'id="footer-nav-sites"'
         home = client.get("/").get_data(as_text=True).split("site-footer", 1)[1]
         other = client.get("/recipes").get_data(as_text=True).split("site-footer", 1)[1]
         for footer in (home, other):
             new_tab = re.findall(r'<a\s[^>]*?href="([^"]+)"[^>]*?target="_blank"', footer)
             assert sorted(new_tab) == games
-            assert footer.count('target="_blank"') == 5
-            assert footer.count("new tab") == 5
+            assert footer.count('target="_blank"') == 6
+            assert footer.count("new tab") == 6
         assert 'aria-current="page"' in home.split(sites_row, 1)[1]
         assert 'aria-current="page"' not in other.split(sites_row, 1)[1]
         assert 'aria-current="true"' in other.split(sites_row, 1)[1]
